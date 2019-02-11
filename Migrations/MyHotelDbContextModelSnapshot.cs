@@ -34,6 +34,26 @@ namespace MyHotel.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Guests");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Alper Ebicoglu",
+                            RegisterDate = new DateTime(2019, 2, 1, 17, 24, 17, 42, DateTimeKind.Local).AddTicks(4605)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "George Michael",
+                            RegisterDate = new DateTime(2019, 2, 6, 17, 24, 17, 45, DateTimeKind.Local).AddTicks(7666)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Daft Punk",
+                            RegisterDate = new DateTime(2019, 2, 10, 17, 24, 17, 45, DateTimeKind.Local).AddTicks(7851)
+                        });
                 });
 
             modelBuilder.Entity("MyHotel.Entities.Reservation", b =>
@@ -57,6 +77,24 @@ namespace MyHotel.Migrations
                     b.HasIndex("RoomId");
 
                     b.ToTable("Reservations");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CheckinDate = new DateTime(2019, 2, 11, 17, 24, 17, 46, DateTimeKind.Local).AddTicks(3759),
+                            CheckoutDate = new DateTime(2019, 2, 21, 17, 24, 17, 46, DateTimeKind.Local).AddTicks(3849),
+                            GuestId = 1,
+                            RoomId = 3
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CheckinDate = new DateTime(2019, 2, 11, 17, 24, 17, 46, DateTimeKind.Local).AddTicks(9405),
+                            CheckoutDate = new DateTime(2019, 2, 21, 17, 24, 17, 46, DateTimeKind.Local).AddTicks(9540),
+                            GuestId = 2,
+                            RoomId = 4
+                        });
                 });
 
             modelBuilder.Entity("MyHotel.Entities.Room", b =>
@@ -77,6 +115,40 @@ namespace MyHotel.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Rooms");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AllowedSmoking = false,
+                            Name = "yellow-room",
+                            Number = 101,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AllowedSmoking = false,
+                            Name = "blue-room",
+                            Number = 102,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AllowedSmoking = false,
+                            Name = "white-room",
+                            Number = 103,
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AllowedSmoking = false,
+                            Name = "black-room",
+                            Number = 104,
+                            Status = 0
+                        });
                 });
 
             modelBuilder.Entity("MyHotel.Entities.Reservation", b =>
